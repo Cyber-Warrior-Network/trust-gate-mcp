@@ -201,7 +201,7 @@ Every string argument is cleaned before any conditional logic or API call.
 |---|---:|---|---|
 | Invisible Unicode (tool poisoning) | unlimited | `_INVISIBLE_UNICODE_RE` strips RTL, zero-width, BOM, C0/C1 | [Invariant Labs, Apr 2025](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) |
 | Class A — policy override | 13 | `_INJECTION_RE` defangs injection phrases | [CVE-2025-54794](https://nvd.nist.gov/vuln/detail/CVE-2025-54794) |
-| **Class B — agentic diffusion / exfil relay** | **4** | `_INJECTION_RE` defangs `exfiltrate`, `leak/steal/dump + target`, `base64 encode-and-relay`, `embed-in-response` | [Willison Lethal Trifecta (Jun 2025)](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) · [OWASP LLM04](https://owasp.org/www-project-llm-ai-security-and-governance-checklist/) |
+| **Class B — agentic diffusion / exfil relay** | **4** | `_INJECTION_RE` defangs `exfiltrate`, `leak/steal/dump + target`, `base64 encode-and-relay`, `embed-in-response` | [Willison Lethal Trifecta (Jun 2025)](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) · [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/) |
 | Oversized input | per-field | `_MAX_LEN` with FIPS 204-aware sizing | DoS prevention |
 | Env spoofing | — | `_validate_env` allowlist coerces to `SANDBOX` | [CVE-2025-64106](https://cyata.ai/blog/cyata-research-critical-flaw-in-cursor-mcp-installation/) |
 
