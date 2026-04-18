@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="hero-title">
+  <title id="hero-title">Trust Gate MCP: Ed25519 + ML-DSA-65 hybrid-signed receipts for every AI agent decision</title>
+
+  <!-- Self-contained styles. Respects prefers-reduced-motion. -->
+  <style>
+    :root {
+      --bg-0: #0A0F1C;
+      --bg-1: #111827;
+      --ink: #E6EDF3;
+      --muted: #8A94A6;
+      --accent: #38BDF8;
+      --quantum: #C084FC;
+      --ok: #34D399;
+      --danger: #F87171;
+      --grid: rgba(56, 189, 248, 0.12);
+    }
+    .bg-base { fill: #0A0F1C; }
+    .bg-card { fill: #111827; stroke: rgba(56, 189, 248, 0.25); stroke-width: 1; }
+    .h1      { fill: #E6EDF3; font: 800 44px/1 -apple-system, "Segoe UI", Inter, system-ui, sans-serif; letter-spacing: -0.02em; }
+    .h2      { fill: #8A94A6; font: 500 18px/1.4 -apple-system, "Segoe UI", Inter, system-ui, sans-serif; }
+    .mono    { fill: #E6EDF3; font: 600 14px/1 "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .chip    { fill: #E6EDF3; font: 700 11px/1 -apple-system, Inter, system-ui, sans-serif; letter-spacing: 0.12em; }
+    .ed25519 { stroke: #38BDF8; }
+    .quantum { stroke: #C084FC; }
+    .arrow-body { stroke-width: 2.5; fill: none; stroke-linecap: round; }
+
+    /* Line draw — Academy pattern (stroke-dashoffset) */
+    .draw {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: draw 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .draw-2 { animation-delay: 0.3s; }
+    .draw-3 { animation-delay: 0.6s; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    /* Fade-in reveal */
+    .reveal {
+      opacity: 0;
+      animation: fade 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .reveal-1 { animation-delay: 0.2s; }
+    .reveal-2 { animation-delay: 0.7s; }
+    .reveal-3 { animation-delay: 1.2s; }
+    .reveal-4 { animation-delay: 1.7s; }
+    .reveal-5 { animation-delay: 2.1s; }
+    @keyframes fade { to { opacity: 1; } }
+
+    /* Pulse on the receipt node */
+    .pulse {
+      transform-origin: 1050px 210px;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.08); opacity: 0.9; }
+    }
+
+    /* Grid shimmer */
+    .grid-line { stroke: rgba(56, 189, 248, 0.12); stroke-width: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .draw, .reveal, .pulse {
+        animation: none !important;
+        stroke-dashoffset: 0 !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="skyGlow" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%"  stop-color="#38BDF8" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="receiptGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"  stop-color="#C084FC" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0" />
+    </radialGradient>
+    <marker id="arrowBlue"    viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#38BDF8" />
+    </marker>
+    <marker id="arrowPurple"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C084FC" />
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect class="bg-base" width="1200" height="420" />
+  <rect width="1200" height="420" fill="url(#skyGlow)" />
+
+  <!-- subtle grid -->
+  <g opacity="0.6">
+    <line class="grid-line" x1="0" y1="100" x2="1200" y2="100" />
+    <line class="grid-line" x1="0" y1="200" x2="1200" y2="200" />
+    <line class="grid-line" x1="0" y1="300" x2="1200" y2="300" />
+  </g>
+
+  <!-- TITLE -->
+  <g class="reveal reveal-1">
+    <text class="h1" x="60" y="84">No Receipt. No Trust.</text>
+    <text class="h2" x="60" y="114">Hybrid classical + post-quantum signing for every AI agent decision.</text>
+  </g>
+
+  <!-- FLOW: AGENT -> TRUST GATE -> HYBRID SIGN -> RECEIPT -->
+
+  <!-- Agent box -->
+  <g class="reveal reveal-2">
+    <rect class="bg-card" x="60"  y="200" width="180" height="90" rx="10" />
+    <text class="chip"    x="80"  y="226">AI AGENT</text>
+    <text class="mono"    x="80"  y="254">gate_decision(</text>
+    <text class="mono"    x="90"  y="272">action="DEPLOY"</text>
+  </g>
+
+  <!-- Arrow 1: agent -> trust gate -->
+  <path class="arrow-body ed25519 draw"
+        d="M240,245 C 290,245 290,245 340,245"
+        marker-end="url(#arrowBlue)" />
+
+  <!-- Trust Gate box -->
+  <g class="reveal reveal-3">
+    <rect class="bg-card" x="340" y="200" width="220" height="90" rx="10" />
+    <text class="chip"    x="360" y="226">TRUST GATE</text>
+    <text class="mono"    x="360" y="254">policy eval + sanitize</text>
+    <text class="mono"    x="360" y="272">Class A + Class B defang</text>
+  </g>
+
+  <!-- Arrow 2: trust gate -> hybrid signer -->
+  <path class="arrow-body ed25519 draw draw-2"
+        d="M560,245 C 620,245 620,245 680,245"
+        marker-end="url(#arrowBlue)" />
+
+  <!-- Hybrid Signer box -->
+  <g class="reveal reveal-4">
+    <rect class="bg-card" x="680" y="170" width="260" height="150" rx="10" />
+    <text class="chip"    x="700" y="196">HYBRID SIGNER</text>
+
+    <!-- Ed25519 row -->
+    <circle class="ed25519" cx="710" cy="226" r="4" fill="#38BDF8" />
+    <text   class="mono"    x="724" y="230">Ed25519 sig (64 B)</text>
+
+    <!-- ML-DSA row -->
+    <circle class="quantum" cx="710" cy="256" r="4" fill="#C084FC" />
+    <text   class="mono"    x="724" y="260">ML-DSA-65 sig (3309 B)</text>
+
+    <!-- FIPS 204 line -->
+    <text class="h2"        x="700" y="290">NIST FIPS 204 — level 3</text>
+  </g>
+
+  <!-- Arrow 3: signer -> receipt -->
+  <path class="arrow-body quantum draw draw-3"
+        d="M940,245 C 990,245 990,210 1030,210"
+        marker-end="url(#arrowPurple)" />
+
+  <!-- Receipt node (pulsing) -->
+  <g class="reveal reveal-5">
+    <circle cx="1050" cy="210" r="80" fill="url(#receiptGlow)" />
+    <g class="pulse">
+      <rect class="bg-card" x="990" y="168" width="120" height="88" rx="10" stroke="#C084FC" stroke-width="1.5" />
+      <text class="chip"    x="1002" y="192" fill="#C084FC">TRUSTATOM</text>
+      <text class="mono"    x="1002" y="214">evidence_hash</text>
+      <text class="mono"    x="1002" y="232">+ ed sig</text>
+      <text class="mono"    x="1002" y="248">+ ml-dsa sig + pk</text>
+    </g>
+  </g>
+
+  <!-- footer chips -->
+  <g class="reveal reveal-5" opacity="0.85">
+    <rect x="60"   y="360" width="165" height="28" rx="14" fill="none" stroke="#38BDF8" stroke-width="1" />
+    <text class="chip" x="80"   y="378" fill="#38BDF8">FIPS 204 COMPLIANT</text>
+
+    <rect x="240"  y="360" width="145" height="28" rx="14" fill="none" stroke="#C084FC" stroke-width="1" />
+    <text class="chip" x="260"  y="378" fill="#C084FC">OFFLINE VERIFY</text>
+
+    <rect x="400"  y="360" width="175" height="28" rx="14" fill="none" stroke="#34D399" stroke-width="1" />
+    <text class="chip" x="420"  y="378" fill="#34D399">EU AI ACT ART 50</text>
+
+    <rect x="590"  y="360" width="135" height="28" rx="14" fill="none" stroke="#34D399" stroke-width="1" />
+    <text class="chip" x="610"  y="378" fill="#34D399">CNSA 2.0 READY</text>
+
+    <rect x="740"  y="360" width="155" height="28" rx="14" fill="none" stroke="#8A94A6" stroke-width="1" />
+    <text class="chip" x="760"  y="378" fill="#8A94A6">117/117 TESTS PASS</text>
+  </g>
+</svg>

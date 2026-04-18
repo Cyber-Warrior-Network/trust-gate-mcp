@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="arch-title">
+  <title id="arch-title">trust-gate-mcp architecture — 3 defense layers + hybrid signing + offline verification</title>
+
+  <style>
+    .bg    { fill: #0A0F1C; }
+    .card  { fill: #111827; stroke: rgba(56,189,248,0.25); stroke-width: 1; }
+    .layer { fill: #0F1724; stroke: rgba(56,189,248,0.18); stroke-width: 1; }
+    .h1    { fill: #E6EDF3; font: 800 24px/1 -apple-system, Inter, system-ui, sans-serif; letter-spacing: -0.01em; }
+    .h2    { fill: #8A94A6; font: 500 14px/1.4 -apple-system, Inter, system-ui, sans-serif; }
+    .chip  { fill: #E6EDF3; font: 700 10px/1 -apple-system, Inter, system-ui, sans-serif; letter-spacing: 0.12em; }
+    .mono  { fill: #E6EDF3; font: 600 12px/1 "JetBrains Mono", Consolas, monospace; }
+    .muted { fill: #8A94A6; font: 500 11px/1 "JetBrains Mono", Consolas, monospace; }
+    .sky   { stroke: #38BDF8; fill: none; stroke-width: 2; stroke-linecap: round; }
+    .vio   { stroke: #C084FC; fill: none; stroke-width: 2; stroke-linecap: round; }
+    .ok    { stroke: #34D399; fill: none; stroke-width: 2; stroke-linecap: round; }
+    .dim   { stroke: rgba(56,189,248,0.3); fill: none; stroke-width: 1; }
+
+    .draw { stroke-dasharray: 800; stroke-dashoffset: 800; animation: draw 1.3s cubic-bezier(0.16,1,0.3,1) forwards; }
+    .d1 { animation-delay: 0.4s; }
+    .d2 { animation-delay: 0.8s; }
+    .d3 { animation-delay: 1.2s; }
+    .d4 { animation-delay: 1.6s; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    .reveal { opacity: 0; animation: fade 700ms cubic-bezier(0.16,1,0.3,1) forwards; }
+    .r1 { animation-delay: 0.1s; }
+    .r2 { animation-delay: 0.4s; }
+    .r3 { animation-delay: 0.8s; }
+    .r4 { animation-delay: 1.2s; }
+    .r5 { animation-delay: 1.6s; }
+    .r6 { animation-delay: 2.0s; }
+    .r7 { animation-delay: 2.3s; }
+    @keyframes fade { to { opacity: 1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .draw { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; }
+    }
+  </style>
+
+  <defs>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#38BDF8"/></marker>
+    <marker id="arrVio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C084FC"/></marker>
+    <marker id="arrOk"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#34D399"/></marker>
+  </defs>
+
+  <rect class="bg" width="1200" height="560" />
+
+  <!-- title -->
+  <g class="reveal r1">
+    <text class="h1" x="40" y="44">Architecture</text>
+    <text class="h2" x="40" y="66">Three independent defense layers. An attack must defeat all three.</text>
+  </g>
+
+  <!-- AI AGENT (left) -->
+  <g class="reveal r2">
+    <rect class="card" x="40" y="230" width="150" height="90" rx="10" />
+    <text class="chip" x="56" y="254">AI AGENT</text>
+    <text class="muted" x="56" y="278">claude / cursor /</text>
+    <text class="muted" x="56" y="294">windsurf / custom</text>
+  </g>
+
+  <!-- MCP transport arrow -->
+  <path class="sky draw d1" d="M190,275 L 240,275" marker-end="url(#arrSky)" />
+  <text class="muted" x="195" y="265">stdio</text>
+
+  <!-- LAYER 1: sanitization -->
+  <g class="reveal r3">
+    <rect class="layer" x="240" y="110" width="240" height="340" rx="12" />
+    <text class="chip" x="256" y="134" fill="#38BDF8">LAYER 1 · SANITIZATION</text>
+
+    <rect class="card" x="256" y="152" width="208" height="64" rx="8" />
+    <text class="h2"   x="268" y="172" fill="#E6EDF3">Unicode strip</text>
+    <text class="muted" x="268" y="190">RTL, zero-width, BOM,</text>
+    <text class="muted" x="268" y="204">C0/C1 control chars</text>
+
+    <rect class="card" x="256" y="226" width="208" height="64" rx="8" />
+    <text class="h2"   x="268" y="246" fill="#E6EDF3">Class A defang</text>
+    <text class="muted" x="268" y="264">13 policy-override</text>
+    <text class="muted" x="268" y="278">patterns</text>
+
+    <rect class="card" x="256" y="300" width="208" height="64" rx="8" />
+    <text class="h2"   x="268" y="320" fill="#E6EDF3">Class B defang</text>
+    <text class="muted" x="268" y="338">4 agentic-diffusion</text>
+    <text class="muted" x="268" y="352">exfiltration patterns</text>
+
+    <rect class="card" x="256" y="374" width="208" height="56" rx="8" />
+    <text class="h2"   x="268" y="394" fill="#E6EDF3">Length caps + env</text>
+    <text class="muted" x="268" y="412">per-field limits +</text>
+    <text class="muted" x="268" y="426">SANDBOX allowlist</text>
+  </g>
+
+  <path class="sky draw d2" d="M480,275 L 530,275" marker-end="url(#arrSky)" />
+
+  <!-- LAYER 2: policy eval -->
+  <g class="reveal r4">
+    <rect class="layer" x="530" y="110" width="240" height="340" rx="12" />
+    <text class="chip" x="546" y="134" fill="#38BDF8">LAYER 2 · POLICY EVAL</text>
+
+    <rect class="card" x="546" y="152" width="208" height="64" rx="8" />
+    <text class="h2"   x="558" y="172" fill="#E6EDF3">Declarative rules</text>
+    <text class="muted" x="558" y="190">agent / resource /</text>
+    <text class="muted" x="558" y="204">action / env context</text>
+
+    <rect class="card" x="546" y="226" width="208" height="64" rx="8" />
+    <text class="h2"   x="558" y="246" fill="#E6EDF3">Risk scoring</text>
+    <text class="muted" x="558" y="264">0.0 (read) to</text>
+    <text class="muted" x="558" y="278">0.95 (modify policy)</text>
+
+    <rect class="card" x="546" y="300" width="208" height="64" rx="8" />
+    <text class="h2"   x="558" y="320" fill="#E6EDF3">Unregistered = deny</text>
+    <text class="muted" x="558" y="338">explicit deny,</text>
+    <text class="muted" x="558" y="352">not default allow</text>
+
+    <rect class="card" x="546" y="374" width="208" height="56" rx="8" />
+    <text class="h2"   x="558" y="394" fill="#E6EDF3">Allow or deny</text>
+    <text class="muted" x="558" y="412">allow:bool +</text>
+    <text class="muted" x="558" y="426">deny_reasons</text>
+  </g>
+
+  <path class="vio draw d3" d="M770,275 L 820,275" marker-end="url(#arrVio)" />
+
+  <!-- LAYER 3: signing + fail-closed -->
+  <g class="reveal r5">
+    <rect class="layer" x="820" y="110" width="340" height="340" rx="12" stroke="#C084FC" stroke-width="1.5" />
+    <text class="chip" x="836" y="134" fill="#C084FC">LAYER 3 · HYBRID SIGN + FAIL-CLOSED</text>
+
+    <rect class="card" x="836" y="152" width="308" height="64" rx="8" stroke="#38BDF8" stroke-width="1" />
+    <text class="h2"   x="848" y="172" fill="#38BDF8">Ed25519 sign (classical)</text>
+    <text class="muted" x="848" y="190">~21 us sign / ~1.7 ms verify</text>
+    <text class="muted" x="848" y="204">64 B signature</text>
+
+    <rect class="card" x="836" y="226" width="308" height="64" rx="8" stroke="#C084FC" stroke-width="1" />
+    <text class="h2"   x="848" y="246" fill="#C084FC">ML-DSA-65 sign (NIST FIPS 204)</text>
+    <text class="muted" x="848" y="264">~37 ms sign / ~7 ms verify</text>
+    <text class="muted" x="848" y="278">3309 B sig + 1952 B pk embedded</text>
+
+    <rect class="card" x="836" y="300" width="308" height="64" rx="8" stroke="#34D399" stroke-width="1" />
+    <text class="h2"   x="848" y="320" fill="#34D399">TrustAtom receipt</text>
+    <text class="muted" x="848" y="338">evidence_hash + both sigs + pk</text>
+    <text class="muted" x="848" y="352">offline-verifiable forever</text>
+
+    <rect class="card" x="836" y="374" width="308" height="56" rx="8" stroke="#F87171" stroke-width="1" />
+    <text class="h2"   x="848" y="394" fill="#F87171">Fail closed</text>
+    <text class="muted" x="848" y="412">any failure --> allow: false,</text>
+    <text class="muted" x="848" y="426">risk_score: 1.0, receipt: null</text>
+  </g>
+
+  <!-- bottom flow -->
+  <g class="reveal r6">
+    <line class="dim" x1="40" y1="490" x2="1160" y2="490" />
+    <text class="chip" x="40"  y="512" fill="#8A94A6">VERIFIER PATH</text>
+
+    <rect class="card" x="180"  y="496" width="180" height="36" rx="6" />
+    <text class="mono" x="196" y="519">evidence_hash + sigs</text>
+
+    <path class="ok draw d4" d="M360,514 L 410,514" marker-end="url(#arrOk)" />
+
+    <rect class="card" x="410" y="496" width="210" height="36" rx="6" />
+    <text class="mono" x="426" y="519">ML_DSA_65.verify(pk, h, sig)</text>
+
+    <path class="ok draw d4" d="M620,514 L 670,514" marker-end="url(#arrOk)" />
+
+    <rect class="card" x="670" y="496" width="180" height="36" rx="6" stroke="#34D399" />
+    <text class="mono" x="686" y="519" fill="#34D399">valid: true (offline)</text>
+  </g>
+
+  <g class="reveal r7">
+    <text class="muted" x="870" y="519">no network · no server trust · verifiable in 2036</text>
+  </g>
+</svg>

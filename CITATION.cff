@@ -1,0 +1,71 @@
+cff-version: 1.2.0
+message: "If you use trust-gate-mcp in academic work, please cite it as below."
+title: "trust-gate-mcp: Hybrid Classical + Post-Quantum Digital Receipts for AI Agent Decisions"
+abstract: >-
+  trust-gate-mcp is a Model Context Protocol server that gates AI agent
+  decisions through declarative policy rules and mints hybrid-signed
+  cryptographic receipts (Ed25519 + ML-DSA-65 per NIST FIPS 204) with an
+  offline post-quantum verification path. First production MCP server to
+  implement FIPS 204. Defends against 10+ publicly disclosed MCP-relevant
+  CVEs plus the agentic-diffusion exfiltration class (OWASP LLM04,
+  Simon Willison Lethal Trifecta, Palo Alto Unit 42 Agentic AI Attack Framework).
+type: software
+authors:
+  - name: "Cyber Warrior Network"
+    website: "https://cwn-trust-gate.onrender.com"
+repository-code: "https://github.com/Cyber-Warrior-Network/trust-gate-mcp"
+url: "https://github.com/Cyber-Warrior-Network/trust-gate-mcp"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-04-15
+keywords:
+  - model-context-protocol
+  - mcp
+  - ai-safety
+  - ai-agents
+  - post-quantum-cryptography
+  - fips-204
+  - ml-dsa-65
+  - ed25519
+  - cryptographic-receipts
+  - trustatom
+  - prompt-injection-defense
+  - agentic-diffusion
+  - eu-ai-act-article-50
+  - cnsa-2
+identifiers:
+  - type: url
+    value: "https://github.com/Cyber-Warrior-Network/trust-gate-mcp"
+    description: "Source code repository"
+references:
+  - type: standard
+    title: "FIPS 204: Module-Lattice-Based Digital Signature Standard"
+    authors:
+      - name: "National Institute of Standards and Technology"
+    date-released: 2024-08-14
+    url: "https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf"
+  - type: article
+    title: "CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme"
+    authors:
+      - given-names: Leo
+        family-names: Ducas
+      - given-names: Tancrede
+        family-names: Lepoint
+      - given-names: Vadim
+        family-names: Lyubashevsky
+      - given-names: Peter
+        family-names: Schwabe
+      - given-names: Gregor
+        family-names: Seiler
+      - given-names: Damien
+        family-names: Stehle
+    year: 2017
+    journal: "IACR Transactions on Cryptographic Hardware and Embedded Systems"
+    url: "https://eprint.iacr.org/2017/633.pdf"
+  - type: article
+    title: "Cybersecurity in an era with quantum computers: will we be ready?"
+    authors:
+      - given-names: Michele
+        family-names: Mosca
+    year: 2015
+    url: "https://eprint.iacr.org/2015/1075.pdf"

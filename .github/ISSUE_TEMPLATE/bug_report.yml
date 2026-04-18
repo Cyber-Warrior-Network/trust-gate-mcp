@@ -1,0 +1,104 @@
+name: Bug report
+description: Something is broken in trust-gate-mcp
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug. **If this is a security vulnerability, do not open a public issue.**
+        See [SECURITY.md](../SECURITY.md) for private disclosure channels.
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: What version of trust-gate-mcp are you running? (`pip show trust-gate-mcp`)
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: python-version
+    attributes:
+      label: Python version
+      options:
+        - "3.10"
+        - "3.11"
+        - "3.12"
+        - "3.13"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: One sentence describing the issue
+      placeholder: "verify_receipt returns valid=true for a tampered evidence_hash on ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: |
+        Smallest possible steps to reproduce. A failing test is ideal — paste the test body here.
+      render: python
+      placeholder: |
+        import asyncio
+        from trust_gate_mcp.server import verify_receipt
+
+        async def main():
+            r = await verify_receipt(...)
+            print(r)
+
+        asyncio.run(main())
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      description: Redact anything that looks like a key, token, or identifier.
+      render: text
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-submit checklist
+      options:
+        - label: This is not a security vulnerability (if it is, I will use SECURITY.md instead)
+          required: true
+        - label: I have checked the open issues for duplicates
+          required: true
+        - label: I have included a minimal reproduction
+          required: true

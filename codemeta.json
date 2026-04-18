@@ -1,0 +1,78 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "trust-gate-mcp",
+  "description": "Hybrid classical + post-quantum digital receipts for AI agent decisions. First production MCP (Model Context Protocol) server to implement NIST FIPS 204 (ML-DSA-65) hybrid signing over Ed25519. Offline verification path. Defends against 10+ MCP-relevant CVEs and the agentic-diffusion exfiltration class.",
+  "identifier": "trust-gate-mcp",
+  "codeRepository": "https://github.com/Cyber-Warrior-Network/trust-gate-mcp",
+  "dateCreated": "2026-04-15",
+  "dateModified": "2026-04-15",
+  "datePublished": "2026-04-15",
+  "version": "0.1.0",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "url": "https://github.com/Cyber-Warrior-Network/trust-gate-mcp",
+  "issueTracker": "https://github.com/Cyber-Warrior-Network/trust-gate-mcp/issues",
+  "programmingLanguage": "Python",
+  "operatingSystem": ["Linux", "macOS", "Windows"],
+  "softwareRequirements": ["Python>=3.10", "mcp>=1.7.0", "httpx>=0.27.0", "dilithium-py>=1.4.0"],
+  "developmentStatus": "active",
+  "applicationCategory": "Security",
+  "applicationSubCategory": "Cryptography",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "ai-safety",
+    "post-quantum-cryptography",
+    "fips-204",
+    "ml-dsa-65",
+    "crystals-dilithium",
+    "ed25519",
+    "hybrid-signing",
+    "cryptographic-receipts",
+    "trustatom",
+    "prompt-injection-defense",
+    "agentic-diffusion",
+    "lethal-trifecta",
+    "owasp-asi",
+    "cve-2026-25253",
+    "cve-2025-54794",
+    "eu-ai-act",
+    "cnsa-2",
+    "nist-fips-204",
+    "responsible-ai"
+  ],
+  "author": [
+    {
+      "@type": "Organization",
+      "name": "Cyber Warrior Network",
+      "url": "https://cwn-trust-gate.onrender.com"
+    }
+  ],
+  "maintainer": {
+    "@type": "Organization",
+    "name": "Cyber Warrior Network",
+    "email": "security@cyberwarriornetwork.com"
+  },
+  "readme": "https://github.com/Cyber-Warrior-Network/trust-gate-mcp/blob/main/README.md",
+  "releaseNotes": "https://github.com/Cyber-Warrior-Network/trust-gate-mcp/blob/main/CHANGELOG.md",
+  "funding": "https://github.com/sponsors/Cyber-Warrior-Network",
+  "softwareVersion": "0.1.0",
+  "relatedLink": [
+    "https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf",
+    "https://modelcontextprotocol.io",
+    "https://cwn-trust-gate.onrender.com"
+  ],
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+      "datePublished": "2024-08-14",
+      "publisher": {
+        "@type": "Organization",
+        "name": "National Institute of Standards and Technology"
+      },
+      "url": "https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf"
+    }
+  ]
+}

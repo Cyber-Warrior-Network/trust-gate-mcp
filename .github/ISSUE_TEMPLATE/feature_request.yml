@@ -1,0 +1,65 @@
+name: Feature request
+description: Propose a new MCP tool, sanitization pattern, or CVE coverage
+title: "[feat]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a feature. Every merged contribution keeps these invariants:
+        47+ unit tests, 51+ OWASP ASI checks, 19+ stress tests — all passing.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - New MCP tool
+        - New sanitization pattern (Class A — policy override)
+        - New sanitization pattern (Class B — agentic diffusion / exfiltration)
+        - New OWASP ASI check
+        - New CVE coverage
+        - Performance / ergonomics
+        - Documentation
+        - CI / tooling
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem does this solve? Who has it?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference
+      description: CVE ID, research paper, blog post, or OWASP entry — whatever motivates this feature
+    validations:
+      required: false
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Sketch the API, regex, or test case you have in mind
+      render: python
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-submit checklist
+      options:
+        - label: This does not add a new runtime dependency (or I have opened a separate issue to discuss it first)
+          required: true
+        - label: I can contribute tests that cover the new behavior
+          required: false

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability (private disclosure)
+    url: https://github.com/Cyber-Warrior-Network/trust-gate-mcp/security/advisories/new
+    about: Do NOT open a public issue. Use a private GitHub Security Advisory. See SECURITY.md.
+  - name: Question or design discussion
+    url: https://github.com/Cyber-Warrior-Network/trust-gate-mcp/discussions
+    about: Use Discussions for open-ended questions and design conversations.
+  - name: Trust Gate hosted service
+    url: https://cwn-trust-gate.onrender.com
+    about: The hosted policy engine this MCP server connects to.
