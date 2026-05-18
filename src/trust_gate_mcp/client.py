@@ -104,10 +104,13 @@ class TrustGateClient:
                         status_code=503,
                     )
                 if response.status_code >= 400:
+                    # Opaque message — never echo raw backend response text
+                    # into the MCP tool output. Backend 500s could leak stack
+                    # traces, paths, or env vars to the calling AI agent.
                     raise TrustGateError(
-                        f"Trust Gate API {response.status_code}: {response.text[:200]}",
+                        f"backend_error_{response.status_code}",
                         status_code=response.status_code,
-                        response_body=response.text[:500],
+                        response_body="",  # intentionally blank
                     )
                 return response.json()
         except httpx.TimeoutException:
