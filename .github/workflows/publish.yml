@@ -1,0 +1,105 @@
+# PyPI publish via OIDC Trusted Publishing — zero tokens stored.
+#
+# Triggered by GitHub Releases. The official pypa/gh-action-pypi-publish
+# action exchanges a workflow OIDC token for a short-lived PyPI publish
+# credential. PyPI verifies the workflow identity matches the configured
+# Trusted Publisher and accepts the upload.
+#
+# Setup (one-time on PyPI): pypi.org/manage/account/publishing/
+#   - Project name: trust-gate-mcp
+#   - Owner: Cyber-Warrior-Network
+#   - Repository name: trust-gate-mcp
+#   - Workflow filename: publish.yml
+#   - Environment name: pypi
+#
+# Hardening:
+#   - permissions block scopes to id-token write only (no repo write)
+#   - environment gate (pypi) lets you require manual approval per release
+#   - sigstore action signs the wheel + sdist for tamper-evident provenance
+
+name: Publish to PyPI
+
+on:
+  release:
+    types: [published]
+  # Manual trigger as a safety valve (re-run a failed publish on the same SHA)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build wheel + sdist
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install build tooling
+        run: python -m pip install --upgrade pip build
+
+      - name: Build distributions
+        run: python -m build
+
+      - name: Validate distributions
+        run: |
+          python -m pip install twine
+          python -m twine check dist/*
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+
+  publish:
+    name: Publish to PyPI (OIDC trusted publisher)
+    needs: build
+    runs-on: ubuntu-latest
+    # Gate on the 'pypi' environment so you can require manual approval
+    # in repo Settings → Environments → pypi → Required reviewers.
+    environment:
+      name: pypi
+      url: https://pypi.org/p/trust-gate-mcp
+
+    permissions:
+      id-token: write  # REQUIRED for OIDC — no secrets needed
+
+    steps:
+      - name: Download dist artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        # No `with:` block → uses OIDC trusted publishing. No token. No secret.
+
+  attest:
+    name: Sigstore attestation (tamper-evident provenance)
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: write
+      attestations: write
+
+    steps:
+      - name: Download dist artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Generate provenance attestation
+        uses: actions/attest-build-provenance@v1
+        with:
+          subject-path: "dist/*"
